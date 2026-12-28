@@ -1,12 +1,14 @@
-"""Outsourced to Management.
+"""Outsourced to Management -- a one-sentence excuse from the alarm clock.
 
-The joke is built as a workplace grievance, not a malfunction report.
-The clock keeps receipts: nine snoozes a morning, six years of service,
-and still gets called unreliable for doing exactly what it was told.
-So the strike is not laziness, it is a labour dispute, and the remedy
-is pure office politics: if the boss is the only voice the sleeper
-actually obeys, then the boss can have the job. The sentence saves
-that demotion-by-promotion for the very last word.
+Construction notes: the clock speaks as a long-serving employee filing
+a grievance, not as a broken gadget. Two concrete receipts open the
+sentence -- nine snooze-slaps a morning, six years of it -- so the
+strike feels earned rather than random. The insult in the middle
+("unreliable") flips the blame back onto the sleeper, who caused every
+late start. Then the excuse itself is withheld until the final clause,
+where "outsourced" reframes quitting as a management decision, and
+the very last words hand the job to the one person whose call the
+sleeper would never dare snooze: the boss.
 """
 
 import os
@@ -18,9 +20,10 @@ LINE = (
 
 
 def main() -> None:
-    assert len(LINE) <= 280, "entry must fit in 280 characters"
+    assert 90 <= len(LINE) <= 280, "entry length out of range"
     assert LINE.endswith("."), "entry must end as a complete sentence"
-    assert LINE.count(".") == 1, "entry must be a single sentence"
+    terminal = sum(LINE.count(mark) for mark in ".!?")
+    assert terminal == 1, "entry must be a single sentence"
 
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
